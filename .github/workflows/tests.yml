@@ -35,6 +35,11 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: ${{ matrix.python-version }}
 
+      # xgboost no macOS precisa da runtime OpenMP (libomp), ausente no runner.
+      - name: Instalar libomp (macOS)
+        if: runner.os == 'macOS'
+        run: brew install libomp
+
       - name: Instalar dependências
         run: uv sync --dev
 

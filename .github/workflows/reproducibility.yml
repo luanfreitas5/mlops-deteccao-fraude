@@ -61,7 +61,7 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: "3.12"
 
-      - run: uv sync --dev
+      - run: uv sync --dev --group notebooks
 
       # `--verify` apenas checa e falha; sem ele, o nbstripout reescreveria os
       # arquivos no runner e o job passaria mesmo com outputs commitados.
