@@ -30,7 +30,7 @@ lock:  ## Gera/atualiza o uv.lock
 	$(UV) lock
 
 export:  ## Exporta requirements.txt a partir do lock (apenas runtime)
-	$(UV) export --locked --no-dev --no-hashes -o requirements.txt
+	$(UV) export --no-hashes --frozen -o requirements.txt
 
 # --- Qualidade ---------------------------------------------------------------
 lint:  ## Lint e verificação de formatação (ruff)

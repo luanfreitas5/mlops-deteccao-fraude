@@ -8,7 +8,7 @@ name = "mlops-deteccao-fraude"
 version = "0.3.0"
 description = "Pipeline MLOps de detecção de fraude em cartão de crédito: dados medalhão, XGBoost com IC 95%, API FastAPI, MLflow e CI/CD."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <3.14"
 license = { text = "MIT" }
 authors = [{ name = "Luan Freitas", email = "luan.freitas@gmail.com" }]
 keywords = [

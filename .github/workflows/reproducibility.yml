@@ -3,14 +3,16 @@
 # refletem exatamente o que está versionado:
 #   1) uv.lock sincronizado com pyproject.toml (senão `uv sync` no CI/máquina
 #      de outro dev resolveria versões diferentes silenciosamente);
-#   2) notebooks sem outputs sujos e lintados com o mesmo Ruff do resto do
+#   2) requirements.txt (gerado por `make export`) idêntico ao exportado do
+#      uv.lock, para quem instala com pip não receber versões defasadas;
+#   3) notebooks sem outputs sujos e lintados com o mesmo Ruff do resto do
 #      código (nbstripout/nbqa já são dependências do projeto, mas não
 #      rodavam em CI até agora).
 #
-# Observação: o projeto ainda não tem DVC de fato configurado (não há
-# .dvc/ nem dvc.yaml no repo, embora o .gitignore já reserve espaço pra
-# isso) — o dataset é baixado manualmente em data/bronze. Quando o DVC
-# for adotado, adicione aqui um job `dvc status`/`dvc repro --dry`.
+# Observação: `dvc.yaml` declara o DAG do pipeline, mas o `dvc init` e o
+# remote de armazenamento são configurados por quem for reproduzir o estudo
+# (os dados não são redistribuídos — ver reports/datasheets/). Por isso não
+# há um job `dvc repro --dry` aqui: ele exigiria os dados em disco.
 # =============================================================================
 name: Reproducibility
 
@@ -39,6 +41,14 @@ jobs:
       - name: Falhar se uv.lock estiver desatualizado
         run: uv lock --check
 
+      - name: Falhar se requirements.txt divergir do uv.lock
+        run: |
+          uv export --no-hashes --frozen -o /tmp/requirements.expected.txt
+          diff -u -I '^#' requirements.txt /tmp/requirements.expected.txt || {
+            echo "::error::requirements.txt desatualizado. Rode 'make export' e faça commit."
+            exit 1
+          }
+
   notebooks:
     name: Notebooks limpos e lintados
     runs-on: ubuntu-latest
@@ -51,10 +61,12 @@ jobs:
           cache-dependency-glob: "uv.lock"
           python-version: "3.12"
 
-      - run: uv sync --group notebooks
+      - run: uv sync --dev
 
+      # `--verify` apenas checa e falha; sem ele, o nbstripout reescreveria os
+      # arquivos no runner e o job passaria mesmo com outputs commitados.
       - name: Checar se algum notebook tem output não removido
-        run: uv run nbstripout notebooks/*
+        run: uv run nbstripout --verify notebooks/*.ipynb
 
       - name: Lint dos notebooks (nbqa + ruff)
         run: uv run nbqa ruff notebooks/
