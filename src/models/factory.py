@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from sklearn.base import ClassifierMixin
+from sklearn.base import BaseEstimator
 from sklearn.linear_model import LogisticRegression
 from xgboost import XGBClassifier
 
@@ -29,7 +29,7 @@ def create_estimator(
     *,
     seed: int = 42,
     scale_pos_weight: float | None = None,
-) -> ClassifierMixin:
+) -> BaseEstimator:
     """Cria um estimador scikit-learn compatível a partir do nome e dos parâmetros.
 
     Parameters
@@ -46,7 +46,7 @@ def create_estimator(
 
     Returns
     -------
-    ClassifierMixin
+    BaseEstimator
         Estimador não treinado.
 
     Raises
@@ -66,17 +66,16 @@ def create_estimator(
     if name is ModelName.LOGISTIC_REGRESSION:
         lr = params.logistic_regression
         return LogisticRegression(
-            C=lr.C,
+            C=lr.C,  # pyright: ignore[reportArgumentType]  # stub do sklearn tipa C como str
             max_iter=lr.max_iter,
             class_weight=lr.class_weight,
             solver=lr.solver,
             random_state=seed,
-            n_jobs=-1,
         )
 
     if name is ModelName.XGBOOST:
         xgb = params.xgboost
-        return XGBClassifier(
+        return XGBClassifier(  # pyright: ignore[reportReturnType]  # stub do xgboost incompleto
             n_estimators=xgb.n_estimators,
             max_depth=xgb.max_depth,
             learning_rate=xgb.learning_rate,

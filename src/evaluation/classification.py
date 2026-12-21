@@ -53,7 +53,7 @@ def compute_metrics(
     y_pred = (y_prob >= threshold).astype(int)
     return {
         "average_precision": float(average_precision_score(y_true, y_prob)),
-        "roc_auc": float(roc_auc_score(y_true, y_prob)),
+        "roc_auc": float(roc_auc_score(y_true, y_prob)),  # pyright: ignore[reportArgumentType]
         # zero_division=0 é válido em runtime (retorna 0 sem warning); o stub do
         # sklearn tipa o parâmetro como str, por isso a supressão pontual.
         "recall": float(recall_score(y_true, y_pred, zero_division=0)),  # pyright: ignore[reportArgumentType]
