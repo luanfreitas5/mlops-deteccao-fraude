@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1647,7 +1647,7 @@
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="DataValidationError">DataValidationError</span></code>
+                  <code>DataValidationError</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2840,7 +2840,7 @@ baseline. Use <code>None</code> para não aplicar.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="sklearn.base.ClassifierMixin">ClassifierMixin</span></code>
+                  <code><span title="sklearn.base.BaseEstimator">BaseEstimator</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -2953,14 +2953,13 @@ baseline. Use <code>None</code> para não aplicar.</p>
 <span class="normal">91</span>
 <span class="normal">92</span>
 <span class="normal">93</span>
-<span class="normal">94</span>
-<span class="normal">95</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_estimator</span><span class="p">(</span>
+<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_estimator</span><span class="p">(</span>
     <span class="n">name</span><span class="p">:</span> <span class="n">ModelName</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">params</span><span class="p">:</span> <span class="n">ModelParams</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
     <span class="n">scale_pos_weight</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ClassifierMixin</span><span class="p">:</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BaseEstimator</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Cria um estimador scikit-learn compatível a partir do nome e dos parâmetros.</span>
 
 <span class="sd">    Parameters</span>
@@ -2977,7 +2976,7 @@ baseline. Use <code>None</code> para não aplicar.</p>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
-<span class="sd">    ClassifierMixin</span>
+<span class="sd">    BaseEstimator</span>
 <span class="sd">        Estimador não treinado.</span>
 
 <span class="sd">    Raises</span>
@@ -2997,17 +2996,16 @@ baseline. Use <code>None</code> para não aplicar.</p>
     <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="n">ModelName</span><span class="o">.</span><span class="n">LOGISTIC_REGRESSION</span><span class="p">:</span>
         <span class="n">lr</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">logistic_regression</span>
         <span class="k">return</span> <span class="n">LogisticRegression</span><span class="p">(</span>
-            <span class="n">C</span><span class="o">=</span><span class="n">lr</span><span class="o">.</span><span class="n">C</span><span class="p">,</span>
+            <span class="n">C</span><span class="o">=</span><span class="n">lr</span><span class="o">.</span><span class="n">C</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportArgumentType]  # stub do sklearn tipa C como str</span>
             <span class="n">max_iter</span><span class="o">=</span><span class="n">lr</span><span class="o">.</span><span class="n">max_iter</span><span class="p">,</span>
             <span class="n">class_weight</span><span class="o">=</span><span class="n">lr</span><span class="o">.</span><span class="n">class_weight</span><span class="p">,</span>
             <span class="n">solver</span><span class="o">=</span><span class="n">lr</span><span class="o">.</span><span class="n">solver</span><span class="p">,</span>
             <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
-            <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="n">ModelName</span><span class="o">.</span><span class="n">XGBOOST</span><span class="p">:</span>
         <span class="n">xgb</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">xgboost</span>
-        <span class="k">return</span> <span class="n">XGBClassifier</span><span class="p">(</span>
+        <span class="k">return</span> <span class="n">XGBClassifier</span><span class="p">(</span>  <span class="c1"># pyright: ignore[reportReturnType]  # stub do xgboost incompleto</span>
             <span class="n">n_estimators</span><span class="o">=</span><span class="n">xgb</span><span class="o">.</span><span class="n">n_estimators</span><span class="p">,</span>
             <span class="n">max_depth</span><span class="o">=</span><span class="n">xgb</span><span class="o">.</span><span class="n">max_depth</span><span class="p">,</span>
             <span class="n">learning_rate</span><span class="o">=</span><span class="n">xgb</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">,</span>
@@ -3164,7 +3162,7 @@ evitando vazamento. O <code>scale_pos_weight</code> do XGBoost é derivado dos d
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="imblearn.pipeline.Pipeline">Pipeline</span></code>
+                  <code>Pipeline</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3370,7 +3368,7 @@ evitando vazamento. O <code>scale_pos_weight</code> do XGBoost é derivado dos d
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="tuple">tuple</span>[<span title="pandas.DataFrame">DataFrame</span>, <span title="numpy.ndarray">ndarray</span> or None]</code>
+                  <code><span title="tuple">tuple</span>[DataFrame, ndarray or None]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3489,7 +3487,7 @@ evitando vazamento. O <code>scale_pos_weight</code> do XGBoost é derivado dos d
                 <code>pipeline</code>
             </td>
             <td>
-                  <code><span title="imblearn.pipeline.Pipeline">Pipeline</span></code>
+                  <code>Pipeline</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3505,7 +3503,7 @@ evitando vazamento. O <code>scale_pos_weight</code> do XGBoost é derivado dos d
                 <code>x_train</code>
             </td>
             <td>
-                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+                  <code>DataFrame</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3547,7 +3545,7 @@ evitando vazamento. O <code>scale_pos_weight</code> do XGBoost é derivado dos d
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="imblearn.pipeline.Pipeline">Pipeline</span></code>
+                  <code>Pipeline</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3854,7 +3852,7 @@ entre folds), permitindo julgar se a diferença entre modelos é relevante.</p>
                 <code>pipeline</code>
             </td>
             <td>
-                  <code><span title="sklearn.base.BaseEstimator">BaseEstimator</span></code>
+                  <code>BaseEstimator</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3870,7 +3868,7 @@ entre folds), permitindo julgar se a diferença entre modelos é relevante.</p>
                 <code>x</code>
             </td>
             <td>
-                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+                  <code>DataFrame</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4307,7 +4305,7 @@ entre folds), permitindo julgar se a diferença entre modelos é relevante.</p>
     <span class="n">y_pred</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_prob</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span>
         <span class="s2">"average_precision"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_prob</span><span class="p">)),</span>
-        <span class="s2">"roc_auc"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_prob</span><span class="p">)),</span>
+        <span class="s2">"roc_auc"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_prob</span><span class="p">)),</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
         <span class="c1"># zero_division=0 é válido em runtime (retorna 0 sem warning); o stub do</span>
         <span class="c1"># sklearn tipa o parâmetro como str, por isso a supressão pontual.</span>
         <span class="s2">"recall"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">recall_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">zero_division</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
@@ -5925,7 +5923,7 @@ decisão é injetado no construtor e deve refletir o valor otimizado na avaliaç
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
