@@ -12,7 +12,9 @@ annotated-doc==0.0.6 ; python_full_version < '3.11'
     # via fastapi
 annotated-doc==0.0.7 ; python_full_version >= '3.11'
     # via fastapi
-annotated-types==0.8.0
+annotated-types==0.8.0 ; python_full_version < '3.11'
+    # via pydantic
+annotated-types==0.9.0 ; python_full_version >= '3.11'
     # via pydantic
 anyio==4.16.0
     # via
@@ -29,7 +31,7 @@ attrs==26.1.0
     #   aiohttp
     #   jsonschema
     #   referencing
-basedpyright==1.40.2
+basedpyright==1.40.3
 blinker==1.9.0
     # via flask
 cachetools==7.3.6 ; python_full_version < '3.11'
@@ -67,7 +69,8 @@ colorama==0.4.6
     # via
     #   commitizen
     #   pytest
-commitizen==4.20.6
+commitizen==4.21.0 ; python_full_version < '3.11'
+commitizen==4.21.2 ; python_full_version >= '3.11'
 contourpy==1.3.2 ; python_full_version < '3.11'
     # via matplotlib
 contourpy==1.3.3 ; python_full_version == '3.11.*'
@@ -76,7 +79,7 @@ contourpy==1.4.0 ; python_full_version >= '3.12'
     # via matplotlib
 coverage==7.16.2 ; python_full_version < '3.11'
     # via pytest-cov
-coverage==7.18.0 ; python_full_version >= '3.11'
+coverage==7.18.1 ; python_full_version >= '3.11'
     # via pytest-cov
 cryptography==50.0.2 ; python_full_version < '3.11'
     # via
@@ -88,7 +91,7 @@ cryptography==51.0.1 ; python_full_version >= '3.11'
     #   mlflow
 cycler==0.12.1
     # via matplotlib
-databricks-sdk==0.179.0
+databricks-sdk==0.180.0
     # via
     #   mlflow-skinny
     #   mlflow-tracing
@@ -110,7 +113,7 @@ exceptiongroup==1.3.2 ; python_full_version < '3.11'
     #   pytest
 fastapi==0.162.5 ; python_full_version < '3.11'
     # via mlflow-skinny
-fastapi==0.168.4 ; python_full_version >= '3.11'
+fastapi==0.170.3 ; python_full_version >= '3.11'
     # via mlflow-skinny
 fastjsonschema==2.22.3
     # via nbformat
@@ -126,7 +129,7 @@ flask==3.1.3
     # via
     #   flask-cors
     #   mlflow
-flask-cors==6.0.5
+flask-cors==6.1.0
     # via mlflow
 fonttools==4.65.0 ; python_full_version < '3.11'
     # via matplotlib
@@ -144,7 +147,7 @@ google-auth==2.63.7
     # via databricks-sdk
 graphene==3.4
     # via mlflow
-graphql-core==3.2.14
+graphql-core==3.2.15
     # via
     #   graphene
     #   graphql-relay
@@ -163,10 +166,10 @@ h11==0.16.0
 httpcore==1.0.9
     # via httpx
 httpx==0.29.0
-huey==3.5.5
+huey==3.6.0
     # via mlflow
 hypothesis==6.168.5 ; python_full_version < '3.11'
-hypothesis==6.177.1 ; python_full_version >= '3.11'
+hypothesis==6.179.0 ; python_full_version >= '3.11'
 identify==2.6.20
     # via pre-commit
 idna==3.22
@@ -279,7 +282,7 @@ numpy==2.4.6 ; python_full_version == '3.11.*'
     #   seaborn
     #   skops
     #   xgboost
-numpy==2.5.5 ; python_full_version >= '3.12'
+numpy==2.6.0 ; python_full_version >= '3.12'
     # via
     #   contourpy
     #   imbalanced-learn
@@ -413,7 +416,7 @@ pydantic-settings==2.15.0 ; python_full_version < '3.11'
     # via mlops-deteccao-fraude
 pydantic-settings==2.16.4 ; python_full_version >= '3.11'
     # via mlops-deteccao-fraude
-pygments==2.21.0
+pygments==2.21.1
     # via
     #   pytest
     #   rich
@@ -430,9 +433,9 @@ python-dateutil==4.0.0 ; python_full_version >= '3.11'
     # via
     #   matplotlib
     #   pandas
-python-discovery==1.9.15
+python-discovery==1.9.16
     # via virtualenv
-python-dotenv==1.2.4
+python-dotenv==1.2.5
     # via
     #   mlflow-skinny
     #   mlops-deteccao-fraude
@@ -470,7 +473,11 @@ rpds-py==0.30.0 ; python_full_version < '3.11'
     # via
     #   jsonschema
     #   referencing
-rpds-py==2026.9.1 ; python_full_version >= '3.11'
+rpds-py==2026.9.1 ; python_full_version == '3.11.*'
+    # via
+    #   jsonschema
+    #   referencing
+rpds-py==2026.12.2 ; python_full_version >= '3.12'
     # via
     #   jsonschema
     #   referencing
@@ -566,7 +573,7 @@ traitlets==5.16.1
     # via
     #   jupyter-core
     #   nbformat
-typeguard==4.7.0
+typeguard==4.8.0
     # via pandera
 typing-extensions==4.16.0
     # via
